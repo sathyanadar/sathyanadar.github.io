@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -214,6 +215,12 @@
     text-align:center;padding:.85rem 1.1rem;font-size:.82rem;line-height:1.38;font-weight:500;position:relative}
   .ctx-card::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;box-shadow:inset 0 0 0 1px var(--cardac,#e3d8c8)}
   @media(max-width:520px){.ctx-card{flex-basis:100%}}
+  .ctx-row.has-link{display:grid;grid-template-columns:repeat(var(--ctxn,2),minmax(0,330px));justify-content:center;column-gap:.9rem;row-gap:.6rem}
+  .ctx-row.has-link .ctx-card{max-width:none}
+  .ctx-link{justify-self:center;align-self:start;display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;
+    background:var(--pink);color:#fff;border-radius:999px;padding:.6rem 1.1rem;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(224,36,61,.35);transition:.18s}
+  .ctx-link:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  @media(max-width:520px){.ctx-row.has-link{grid-template-columns:minmax(0,1fr)}.ctx-row.has-link>*{grid-column:auto!important;grid-row:auto!important}}
 
   /* booster opening: the top tears off, the card is revealed then rises out */
   .cfpack.hol{opacity:0!important}
@@ -439,7 +446,8 @@
 
 <div class="wrap">
 
-  <div class="topbar" style="justify-content:flex-end">
+  <div class="topbar" style="justify-content:flex-end;gap:.5rem">
+    <button class="theme-btn" id="langBtn" type="button" aria-label="Traduire le site en anglais">⇄ English</button>
     <button class="theme-btn" id="themeBtn" aria-label="Changer de thème">◐ Thème</button>
   </div>
 
@@ -571,6 +579,20 @@
 <script>
 (function(){
   document.documentElement.classList.add('js');
+  // ---- langue FR / EN ----
+  var LANG='fr';
+  try{ var qp=new URLSearchParams(location.search).get('lang');
+    if(qp==='en'||qp==='fr') LANG=qp; else if(localStorage.getItem('sn-lang')==='en') LANG='en'; }catch(e){}
+  function L(o,k){ return (LANG==='en'&&o.en&&o.en[k]!==undefined)?o.en[k]:o[k]; }
+  var UI={
+    fr:{yt:'▶ Voir la chaîne YouTube',detail:'En détail',booster:'Booster : ',flip:'Retourner ↻',flipBack:'↻ Retourner',flipAria:', retourner',copied:'Copié ✓',selected:'Sélectionné',
+      hintBrowse:'Faites-les tourner (flèches ou glissez) · cliquez sur un booster pour le choisir',hintArmed:'Cliquez à nouveau pour ouvrir, ou choisissez un autre booster',
+      langBtn:'⇄ English',langAria:'Traduire le site en anglais'},
+    en:{yt:'▶ Watch the YouTube channel',detail:'In detail',booster:'Booster pack: ',flip:'Flip ↻',flipBack:'↻ Flip back',flipAria:', flip the card',copied:'Copied ✓',selected:'Selected',
+      hintBrowse:'Spin them (arrows or drag) · click a booster pack to pick it',hintArmed:'Click again to open it, or pick another booster pack',
+      langBtn:'⇄ Français',langAria:'Afficher le site en français'}
+  };
+  function U(k){ return UI[LANG][k]; }
   var root=document.documentElement;
   document.getElementById('themeBtn').addEventListener('click',function(){
     var cur=root.getAttribute('data-theme');
@@ -622,6 +644,30 @@
      logo:'assets/logo-erasmus.png',ac:'#2a45a0',pg:'linear-gradient(165deg,#5068c8,#141c52)',rar:'◆◆◆',
      points:['Ateliers et programme d’échanges en collaboration avec l’University of Pavia (Italie) & le Trinity College Dublin','En anglais']}
   ];
+  var CARDS_EN=[
+    {kw:'Project management',role:'Marketing - Services strategy',
+     points:['Led marketing projects supporting the patient and healthcare professional journey in onco-hematology'],
+     context:['Created and ran an internal project incubator to bring ideas from the field up to the team','Initiated the redesign of a patient website to highlight our added value compared with existing resources']},
+    {kw:'Podcast',role:'Co-founder & co-host',
+     points:['B2B video media decoding healthcare marketing & communications'],
+     context:['Built from scratch: editorial line, prospecting, hosting the shows','9 episodes · 22 guests (industry leaders interviewed)']},
+    {kw:'Medical writing',role:'Medical copywriter (internship)',stage:'Apr. – Sept. 2025',
+     points:['Copywriting of medical content for patients and healthcare professionals'],
+     context:['Flagship project: strategic repositioning of a product through an editorial and SEO overhaul of the pharmaceutical company’s website']},
+    {kw:'Pitch',role:'Project lead',stage:'Nov. 2023 – Mar. 2024',
+     points:['Designed & pitched a support app for pediatric oncology','Team management (6 people)']},
+    {kw:'Teaching',role:'Private tutor',stage:'Nov. 2023 – June 2025',
+     points:['One-to-one tutoring, materials tailored to each student’s level','Adapted teaching (e.g. a student with dyscalculia)']},
+    {name:'Counter & compounding',co:'Counter & compounding',kw:'Pharmacy',role:'Community pharmacy & compounding',
+     points:['Dispensing, counseling, patient relations','Magistral & hospital compounding (Pharmacie Delpech & Clinique du Mont-Valérien)']},
+    {name:'Henri Mondor Hospital',co:'Henri Mondor Hospital',kw:'Hospital',role:'Hospital pharmacy extern',stage:'Sept. 2024 – Feb. 2025',
+     points:['Medication review and medication reconciliation','Chemotherapy and clinical trials: making treatments available'],
+     context:['Project to optimize waste management in the unit','Storyboard for a video presenting the clinical trials department']},
+    {kw:'International',role:'International intensive program',stage:'May – June 2024',
+     points:['Workshops and exchange program in collaboration with the University of Pavia (Italy) & Trinity College Dublin','In English']}
+  ];
+  CARDS.forEach(function(c,i){ c.en=CARDS_EN[i]; });
+  CARDS[0].ctxLink={i:1,u:'https://www.cancer-supporters.fr/',fr:'↗ Voir le site Cancer Supporters',en:'↗ Visit the Cancer Supporters website'};
   var ICON={
     digital:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
     crea:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>',
@@ -632,17 +678,17 @@
     projet:'linear-gradient(150deg,#8a6a12,#3a2d08)',sante:'linear-gradient(150deg,#2a6a44,#123022)',
     reseau:'linear-gradient(150deg,#6f46a7,#2a1840)',terrain:'linear-gradient(150deg,#9a6a3c,#3a2614)'};
   function renderCard(c, numStr){
-    var pts=c.points.map(function(p){return '<li>'+p+'</li>'}).join('');
-    var link=c.link?'<a class="xc-link" href="'+c.link+'" target="_blank" rel="noopener">▶ Voir la chaîne YouTube</a>':'';
+    var P=L(c,'points'), pts=P.map(function(p){return '<li>'+p+'</li>'}).join('');
+    var link=c.link?'<a class="xc-link" href="'+c.link+'" target="_blank" rel="noopener">'+U('yt')+'</a>':'';
     var band=c.logo?'<div class="xc-logo xc-logo-img"><img src="'+c.logo+'" alt="'+c.co+'"></div>'
                    :'<div class="xc-logo" style="background:'+c.pg+'"><span class="xc-wordmark">'+c.co+'</span></div>';
-    var num=numStr?'<span class="xc-num">'+c.name+' · '+numStr+'</span>':'';
+    var num=numStr?'<span class="xc-num">'+L(c,'name')+' · '+numStr+'</span>':'';
     return '<article class="tcard" style="--cardac:'+c.ac+'">'+
       '<div class="bar" style="background:'+c.ac+'"></div>'+
-      '<div class="xc-top"><span class="xc-co">'+c.role+'</span></div>'+
+      '<div class="xc-top"><span class="xc-co">'+L(c,'role')+'</span></div>'+
       band+
-      '<div class="xc-period">'+c.stage+'</div>'+
-      '<ul class="xc-points xc-points--'+c.points.length+'">'+pts+'</ul>'+link+num+'<span class="tc-shine"></span></article>';
+      '<div class="xc-period">'+L(c,'stage')+'</div>'+
+      '<ul class="xc-points xc-points--'+P.length+'">'+pts+'</ul>'+link+num+'<span class="tc-shine"></span></article>';
   }
   var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cfStage=document.getElementById('cfStage'), cardStage=document.getElementById('cardStage'),
@@ -664,12 +710,12 @@
   function packHTML(c){
     return '<span class="pk-bg" style="background:'+c.pg+'"></span><span class="pk-sheen"></span>'+
       '<span class="pk-strip"></span><span class="pk-strip-bot"></span>'+
-      '<span class="pk-rar">'+c.rar+'</span>'+emblem(c)+'<span class="pk-name">'+c.name+'</span><span class="pk-kw">'+c.kw+'</span>';
+      '<span class="pk-rar">'+c.rar+'</span>'+emblem(c)+'<span class="pk-name">'+L(c,'name')+'</span><span class="pk-kw">'+L(c,'kw')+'</span>';
   }
   function packFace(c){ // corps d'ouverture : bande du bas seule (celle du haut est le couvercle qui se déchire)
     return '<span class="pk-bg" style="background:'+c.pg+'"></span><span class="pk-sheen"></span>'+
       '<span class="pk-strip-bot"></span>'+
-      '<span class="pk-rar">'+c.rar+'</span>'+emblem(c)+'<span class="pk-name">'+c.name+'</span><span class="pk-kw">'+c.kw+'</span>';
+      '<span class="pk-rar">'+c.rar+'</span>'+emblem(c)+'<span class="pk-name">'+L(c,'name')+'</span><span class="pk-kw">'+L(c,'kw')+'</span>';
   }
   var packs=[], active=0;
   CARDS.forEach(function(c,i){
@@ -711,9 +757,13 @@
     });
   }
   function updateCount(){
-    var c=CARDS[chrono[cardPos]];
-    if(c.context && c.context.length){ cfCtx.hidden=false;
-      cfCtx.innerHTML='<div class="cf-ctx-h">En détail</div><div class="ctx-row">'+c.context.map(function(x){return '<div class="ctx-card" style="--cardac:'+c.ac+'">'+x+'</div>'}).join('')+'</div>'; }
+    var c=CARDS[chrono[cardPos]], X=L(c,'context'), lk=c.ctxLink;
+    if(X && X.length){ cfCtx.hidden=false;
+      var cells=X.map(function(x,i){
+        var h='<div class="ctx-card" style="--cardac:'+c.ac+';grid-column:'+(i+1)+';grid-row:1">'+x+'</div>';
+        if(lk && lk.i===i) h+='<a class="ctx-link" href="'+lk.u+'" target="_blank" rel="noopener" style="grid-column:'+(i+1)+';grid-row:2">'+lk[LANG]+'</a>';
+        return h; }).join('');
+      cfCtx.innerHTML='<div class="cf-ctx-h">'+U('detail')+'</div><div class="ctx-row'+(lk?' has-link':'')+'" style="--ctxn:'+X.length+'">'+cells+'</div>'; }
     else { cfCtx.hidden=true; cfCtx.innerHTML=''; }
   }
   function setActive(i){ active=(i+CARDS.length)%CARDS.length; layout(); }
@@ -842,6 +892,18 @@
     {img:'assets/cr-jac.png',name:'Logo JAC',tag:'Refonte',meta:'Journal Audiovisuel · Refonte',
      ctx:'Refonte du logo de l’association audiovisuelle pour ses supports de communication.'}
   ];
+  var WORKS_EN=[
+    {name:'Hero Kids',tag:'Logo',meta:'Hack’in Pharma · Pediatric oncology',ctx:'Logo for the app concept imagined at Hack’in Pharma: an educational approach to onco-hematology, designed for children. Name, symbol and visual direction.'},
+    {name:'Addiction prevention',tag:'Initiative',meta:'Health promotion placement · Flashcards',ctx:'On my own initiative, during my health promotion placement: flashcards to raise young people’s awareness of addiction. A public health topic turned into a simple, clear object.'},
+    {name:'Inter-association event',tag:'Commission',meta:'ASPIC · IMAGO · JAC',ctx:'One visual for three associations: ASPIC’s printer, IMAGO’s camera and JAC’s video camera, merged into a single object.'},
+    {name:'Majacspic',tag:'Initiative',meta:'ASPIC × JAC · Pin badge',ctx:'The Pokémon Serperior (“Majaspic” in French) reworked as “Majacspic”: ASPIC (ace of spades) and JAC (video camera) brought together, with the snake tying it all to pharmacy. Produced as a pin badge.'},
+    {name:'Jac Smash',tag:'Commission',meta:'Super Smash Bros × JAC',ctx:'Super Smash Bros elements tied to JAC, for a pin badge order.'},
+    {name:'P × X × I',tag:'Commission',meta:'Paris 11 · Hunter × Hunter',ctx:'Communication for the faculty (Paris 11, “PXI”) built on the Hunter × Hunter universe: the yellow of the jumpsuit, the nod to the name. Produced as a patch, pin badge and poster.'},
+    {name:'P × X × I',tag:'Commission',meta:'Paris 11 · Hunter × Hunter',ctx:'Same universe as the Hisoka piece, for the faculty (Paris 11): Kurapika’s chains and the yellow of the jumpsuit. Produced as a patch and a banner.'},
+    {name:'Breaking Pharma',tag:'Poster',meta:'JAC screening · Art direction',ctx:'Movie screening poster: Breaking Bad reworked as “Breaking Pharma” and “Phar’mafia”. Concept, art direction and execution.'},
+    {name:'JAC logo',tag:'Redesign',meta:'Audiovisual journal · Redesign',ctx:'Redesign of the audiovisual association’s logo for its communication materials.'}
+  ];
+  WORKS.forEach(function(w,i){ w.en=WORKS_EN[i]; });
   var ALLWORKS=WORKS;
   var carTrack=document.getElementById('carTrack');
   ALLWORKS.forEach(function(w){
@@ -923,13 +985,16 @@
     {t:'Résistance aspergillaire',s:'ANEPF · Montage',p:'Instagram',u:'https://www.instagram.com/reel/DDVL8JbuXJd/',img:'assets/thumb-anepf.jpg'},
     {t:'Podcast Maladies rares',s:'ANEPF · Montage',p:'YouTube',u:'https://youtu.be/y_bhEIy-d0I',img:'assets/thumb-maladies.jpg'}
   ];
+  var REELS_EN=[{t:'AENPS, Trailer',s:'Directing'},{t:'AENPS, Logo reveal',s:'Directing'},{t:'Marketing case study',s:'Interview format'},
+    {t:'Case study, vol. 2',s:'Interview format'},{t:'Aspergillus resistance',s:'ANEPF · Editing'},{t:'Rare diseases podcast',s:'ANEPF · Editing'}];
+  REELS.forEach(function(r,i){ r.en=REELS_EN[i]; });
   var track=document.getElementById('track');
   function frameHTML(r){
     var bg = r.img ? "background:url('"+r.img+"') center/cover" : "background:"+(r.g||'#2a2030');
     return '<a class="frame" href="'+r.u+'" target="_blank" rel="noopener">'+
       '<div class="scr" style="'+bg+'"><span class="plat">'+r.p+'</span>'+
         '<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'+
-      '<div class="lbl"><b>'+r.t+'</b><span>'+r.s+'</span></div></a>';
+      '<div class="lbl"><b>'+L(r,'t')+'</b><span>'+L(r,'s')+'</span></div></a>';
   }
   track.innerHTML = REELS.map(frameHTML).join('') + REELS.map(frameHTML).join('');
   (function(){
@@ -976,6 +1041,21 @@
       '<div class="kv"><span>Japonais</span><span class="lvl">Débutant</span></div>'},
     {h:'Centres d’intérêt',html:'<p>Création de contenus (audiovisuel, design). Culture pop &amp; japonaise : jeux vidéo, mangas, cinéma. Sujet de ma thèse d’exercice : le pharmacien dans la culture populaire.</p>'}
   ];
+  var ACC_EN=[
+    {h:'Education',html:'<div class="edu"><b>Doctor of Pharmacy (PharmD, French State Diploma)</b>2020 – 2026 · Université Paris-Saclay</div>'+
+      '<div class="edu"><b>Master’s degree (M2) in Pharmaceutical Marketing &amp; Health Technologies</b>2025 – 2026 · Paris-Saclay</div>'+
+      '<div class="edu"><b>University Diploma in Medical &amp; Scientific Copywriting</b>2025 – 2026</div>'+
+      '<div class="edu"><b>University Diploma in Artificial Intelligence in Healthcare</b>2024 – 2025 · from drug to patient</div>'},
+    {h:'Skills',html:'<div class="tags"><span>Project management</span><span>Creativity</span><span>SEO</span>'+
+      '<span>Generative AI</span><span>Video editing / graphic design</span><span>Teamwork</span>'+
+      '<span>Public speaking</span></div>'},
+    {h:'Languages',html:'<div class="kv"><span>French</span><span class="lvl">Native</span></div>'+
+      '<div class="kv"><span>English</span><span class="lvl">C1 · fluent</span></div>'+
+      '<div class="kv"><span>Spanish</span><span class="lvl">Basic</span></div>'+
+      '<div class="kv"><span>Japanese</span><span class="lvl">Beginner</span></div>'},
+    {h:'Interests',html:'<p>Content creation (audiovisual, design). Pop &amp; Japanese culture: video games, manga, cinema. Topic of my PharmD thesis: the pharmacist in popular culture.</p>'}
+  ];
+  ACC.forEach(function(a,i){ a.en=ACC_EN[i]; });
   var acc=document.getElementById('acc'), accItems=[];
   ACC.forEach(function(it,i){
     var item=document.createElement('div'); item.className='acc-item';
@@ -1012,10 +1092,10 @@
     var em=document.getElementById('email').textContent;
     function flash(t){var o=cb.textContent;cb.textContent=t;setTimeout(function(){cb.textContent=o},1400)}
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(em).then(function(){flash('Copié ✓')}).catch(sel);
+      navigator.clipboard.writeText(em).then(function(){flash(U('copied'))}).catch(sel);
     } else sel();
     function sel(){var r=document.createRange();r.selectNode(document.getElementById('email'));
-      var s=window.getSelection();s.removeAllRanges();s.addRange(r);flash('Sélectionné')}
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);flash(U('selected'))}
   });
 
   var sbc=document.getElementById('sbContact');
@@ -1029,6 +1109,80 @@
       setTimeout(function(){ card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse'); },650); }
   });
 
+  // ---- traduction FR / EN : textes fixes de la page ----
+  var STATIC=[
+    ['.sb-id span','Pharmacist · Healthcare marketing &amp; communications'],
+    ['#sbContact','Contact me'],
+    ['#themeBtn','◐ Theme','Switch theme'],
+    ['#vover','','Play the video'],
+    ['#vover .vhook','My story, in 1 min'],
+    ['#vover .vdur','▶ turn the sound on · video in French'],
+    ['.intro-text h1','What would you choose between <mark class="yl">€1,000</mark> and a <mark class="hl">piece of cardboard</mark>?'],
+    ['.intro-text .sub','Discover my personality and my story in 1 minute, and why I did <b>not</b> choose the €1,000.'],
+    ['.sec-head h2','My professional journey'],
+    ['.rv .sec-sub.csub','Your turn: pick a booster pack and draw the cards that shaped my career!'],
+    ['#cfPrev','','Previous'],['#cfNext','','Next'],
+    ['#cfOpen','Open ↑'],
+    ['#cfBack','← Back to the booster packs'],
+    ['#fold-assoc .fold-head h2','Associations &amp; volunteering'],
+    ['#fold-assoc .fold-sub','Where I chose to get personally involved.'],
+    ['#fold-mvt .fold-head h2','In motion'],
+    ['#fold-mvt .fold-sub','Examples of public videos I edited during my student years.'],
+    ['#fold-crea .fold-head h2','My creations'],
+    ['#fold-crea .fold-sub','From brief to final result, a few personal creations. Click a card to discover the story behind it.'],
+    ['#fold-cv .fold-head h2','Additional information'],
+    ['#fold-cv .fold-sub','The essentials, section by section.'],
+    ['#carPrev','','Previous'],['#carNext','','Next'],
+    ['.cc-name','To add me to your collection'],
+    ['#copyBtn','Copy email']
+  ];
+  var ASSOC_EN=[
+    ['Vice-President, Media','<b>Paris-Saclay National Events Association</b><span class="assoc-date">February 2026</span>Head of the media team; co-organized the general assembly of 300 pharmacy students.'],
+    ['Audiovisual Task Force','<b>French National Association of Pharmacy Students</b><span class="assoc-date">September 2025</span>Operational strategy for the association’s audiovisual communication.'],
+    ['Vice-President','<b>Châtenay-Malabry Audiovisual Journal</b><span class="assoc-date">September 2023</span>Led the association: team management (20 people), prospecting, negotiation, client retention.'],
+    ['Volunteer','<b>Sortir Divya et ses Amis de l’Autisme (autism support association)</b><span class="assoc-date">2012-2025</span>World Autism Awareness Day (Lésigny).'],
+    ['Active member','<b>Association supporting students preparing for the residency exam (Châtenay)</b><span class="assoc-date">September 2025</span>Taking part in the association’s day-to-day activities.']
+  ];
+  var langBtn=document.getElementById('langBtn');
+  function swap(el,en){ if(el.dataset.fr===undefined) el.dataset.fr=el.innerHTML; el.innerHTML=LANG==='en'?en:el.dataset.fr; }
+  function applyLang(){
+    root.lang=LANG;
+    STATIC.forEach(function(s){ var el=document.querySelector(s[0]); if(!el) return;
+      if(s[1]) swap(el,s[1]);
+      if(s[2]){ if(el.dataset.frAria===undefined) el.dataset.frAria=el.getAttribute('aria-label')||'';
+        el.setAttribute('aria-label',LANG==='en'?s[2]:el.dataset.frAria); } });
+    document.querySelectorAll('.assoc-tile').forEach(function(t,i){ var e=ASSOC_EN[i]; if(!e) return;
+      var r=t.querySelector('.assoc-role'), d=t.querySelector('.assoc-desc'); if(r) swap(r,e[0]); if(d) swap(d,e[1]); });
+    HINT_BROWSE=U('hintBrowse'); HINT_ARMED=U('hintArmed');
+    cfHint.textContent=armed?HINT_ARMED:HINT_BROWSE;
+    packs.forEach(function(p,i){ p.innerHTML=packHTML(CARDS[i]); p.setAttribute('aria-label',U('booster')+L(CARDS[i],'name')); });
+    fcards.forEach(function(fc,j){ fc.innerHTML=renderCard(CARDS[chrono[j]],(j+1)+' / '+chrono.length); });
+    if(mode==='cards') updateCount();
+    carTrack.querySelectorAll('.flip').forEach(function(b,i){ var w=WORKS[i]; if(!w) return; var nm=L(w,'name');
+      b.setAttribute('aria-label',nm+U('flipAria'));
+      b.querySelector('.hint').textContent=U('flip');
+      b.querySelector('.badge b').textContent=nm;
+      b.querySelector('.badge .r').textContent=L(w,'tag');
+      b.querySelector('.flip-back h3').textContent=nm;
+      b.querySelector('.flip-back .meta').textContent=L(w,'meta');
+      b.querySelector('.flip-back p').textContent=L(w,'ctx');
+      b.querySelector('.flip-back .turn').textContent=U('flipBack');
+      var im=b.querySelector('img'); if(im) im.alt=nm; });
+    track.innerHTML=REELS.map(frameHTML).join('')+REELS.map(frameHTML).join('');
+    accItems.forEach(function(item,i){ var a=ACC[i];
+      item.querySelector('.acc-h').innerHTML=L(a,'h')+'<span class="pm">+</span>';
+      var bd=item.querySelector('.acc-b'); bd.querySelector('.acc-b-in').innerHTML=L(a,'html');
+      if(item.classList.contains('open')) bd.style.maxHeight=bd.scrollHeight+'px'; });
+    langBtn.textContent=U('langBtn'); langBtn.setAttribute('aria-label',U('langAria'));
+  }
+  langBtn.addEventListener('click',function(){
+    LANG=LANG==='en'?'fr':'en';
+    try{ localStorage.setItem('sn-lang',LANG); }catch(e){}
+    try{ var u=new URL(location.href); if(LANG==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); }catch(e){}
+    applyLang();
+  });
+  applyLang();
+
   // lien "Voir mon CV" : ouvre le fold et scrolle dessus
   var cvLink=document.getElementById('cvLink');
   if(cvLink) cvLink.addEventListener('click',function(e){
@@ -1039,3 +1193,5 @@
   });
 })();
 </script>
+
+</body></html>
