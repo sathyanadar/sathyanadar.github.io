@@ -1861,6 +1861,7 @@
       fcards.forEach(function(fc){ fc.style.transition=''; });
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(ob.parentNode) ob.remove(); }); });
       readHint();
+      if(innerWidth<=640){ var hc=document.getElementById('cfColl'); if(hc){ var sb=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sbh'))||110; window.scrollTo({top:hc.getBoundingClientRect().top+window.pageYOffset-sb-12,behavior:'smooth'}); } }
     }
     obSkip=toReading;
     if(reduced){ toFrieze(); return; }
@@ -1884,7 +1885,7 @@
       if(k<0){ fc.style.transform='translate(-50%,-50%) translateX(-160%) translateZ(20px) rotate(-16deg) scale(.85)'; fc.style.opacity='0'; fc.style.pointerEvents='none'; fc.style.zIndex='1'; }
       else { fc.style.transform='translate(-50%,-50%) translateY('+(k*12)+'px) translateZ('+(60-k*20)+'px) rotate('+(k*3.5)+'deg) scale('+(1.12-k*0.05)+')';
         fc.style.opacity=k>2?'0':'1'; fc.style.zIndex=String(40-k); fc.style.pointerEvents=k===0?'auto':'none'; }
-      fc.classList.toggle('rd-top',k===0); fc.setAttribute('aria-current',k===0?'true':'false'); });
+      fc.classList.remove('dim','far'); fc.classList.toggle('rd-top',k===0); fc.setAttribute('aria-current',k===0?'true':'false'); });
   }
   function readNext(){ if(mode!=='reading'||Date.now()-rdAt<300) return; rd++; rdAt=Date.now();
     if(rd>=fcards.length){ endRead(); return; } stackRead(); readHint(); }
@@ -1982,7 +1983,7 @@
       if(!tSwipe && Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)){ tSwipe=true; cardDragged=true; if(tHold){clearTimeout(tHold);tHold=null;} }
       if(tSwipe){ e.preventDefault(); var n=chrono.length, c=((tbase-dx/160)%n+n)%n; layoutCards(c); }
       else if(Math.abs(dy)>12){ if(tHold){clearTimeout(tHold);tHold=null;} } },{passive:false});
-    function bEnd(e){ if(tHold){clearTimeout(tHold);tHold=null;}
+    function bEnd(e){ if(tHold){clearTimeout(tHold);tHold=null;} if(mode!=='cards'){ tTilt=false; tSwipe=false; return; }
       if(tTilt){ bReset(); tTilt=false; setTimeout(function(){cardDragged=false;},60); return; }
       var cx=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientX:tx;
       if(tSwipe){ var n=chrono.length, np=((Math.round(tbase-(cx-tx)/160))%n+n)%n; cardPos=np;  layoutCards(); updateCount(); tSwipe=false; setTimeout(function(){cardDragged=false;},60); return; }
