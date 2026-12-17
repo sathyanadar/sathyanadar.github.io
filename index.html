@@ -1372,7 +1372,7 @@
     .tl-card h3{font-size:1.45rem!important}
     .tl-card .tl-org{font-size:.92rem}
     .tl-card li{font-size:.95rem}
-    .tl-nav{position:sticky;bottom:12px;z-index:30;width:max-content;margin:.8rem auto 0;padding:.3rem .5rem;background:var(--bg);border:1.5px solid var(--rule);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .tl-nav{position:static;margin:.9rem auto 0}
     .tl-nav button{width:38px;height:38px}
     /* vidéos : écran épuré, affiches en bande horizontale */
     .seats{display:none!important}
@@ -1416,6 +1416,42 @@
   /* Safari iOS : la pastille gardait un morceau d'écran périmé après l'animation d'apparition */
   html.js #parcours .rv.sec-top{transform:none!important;transition:opacity .6s ease!important}
   #pillPro{position:relative;z-index:2;-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+  /* v5.27 mobile : moins de défilement */
+  @media(max-width:640px){
+    .stickybar.sb-min .sb-id,.stickybar.sb-min .sb-tools,.stickybar.sb-min .sb-contact{display:none!important}
+    .stickybar.sb-min{padding-top:.35rem}
+    /* 2. titres de page compacts */
+    .ph h1,.ph .ph-title,.page>.ph h1{font-size:2.1rem!important;line-height:1.05}
+    .ph .lead{font-size:.95rem!important;line-height:1.5!important}
+    .ph{padding-top:1.2rem!important;padding-bottom:.6rem!important}
+    .ph-box .mini,.ph-row .mini{transform:scale(.72);transform-origin:left center;margin-right:-1.2rem}
+    /* 3. créations : filtres sur une ligne, affiches en 2 colonnes */
+    .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 1rem;padding-bottom:2px}
+    .filters::-webkit-scrollbar{display:none}
+    .filters .flt{flex:0 0 auto;padding:.45rem .85rem!important;font-size:.85rem!important}
+    .posters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem!important}
+    .poster{padding:.65rem .65rem .6rem!important;aspect-ratio:3/4.2}
+    .po-top{font-size:.6rem}
+    .po-tag{padding:.12rem .45rem}
+    .po-title{font-size:1.05rem!important;margin-top:.45rem}
+    .po-img{margin:.2rem 0 0}
+    .po-img span{width:88%;box-shadow:0 6px 14px rgba(0,0,0,.16)}
+    .po-foot{display:none}
+    .poster.open{grid-column:1/-1;aspect-ratio:auto;min-height:340px}
+    .po-story{padding:1rem}
+    .po-story h3{font-size:1.25rem}
+    .po-story p{font-size:.9rem}
+    .cst-sec h2,.cst-sec .grp-h{font-size:1.35rem!important;margin:.4rem 0 .6rem!important}
+    /* 4. vidéos : sans décor de cinéma */
+    .cn-valance,.cn-curtain{display:none!important}
+    .cn-room::before{display:none}
+    /* 6. infos : encadré d'avertissement compact */
+    .nd-warn{padding:.7rem .85rem!important;font-size:.85rem!important}
+    .nd-warn b{font-size:.88rem;line-height:1.4}
+    .nd-warn ul{margin:.35rem 0 0!important}
+    .nd-warn li:first-child{display:none}
+  }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-chart-dots-3" viewBox="0 0 24 24"><path d="M5 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M16 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/> <path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M6 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/> <path d="M9 17l5 -1.5"/> <path d="M6.5 8.5l7.81 5.37"/> <path d="M7 7l8 -1"/></symbol><symbol id="i-movie" viewBox="0 0 24 24"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/> <path d="M8 4l0 16"/> <path d="M16 4l0 16"/> <path d="M4 8l4 0"/> <path d="M4 16l4 0"/> <path d="M4 12l16 0"/> <path d="M16 8l4 0"/> <path d="M16 16l4 0"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M3 21v-4a4 4 0 1 1 4 4h-4"/> <path d="M21 3a16 16 0 0 0 -12.8 10.2"/> <path d="M21 3a16 16 0 0 1 -10.2 12.8"/> <path d="M10.6 9a9 9 0 0 1 4.4 4.4"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7"/> <path d="M8.5 8.5l7 7"/></symbol><symbol id="i-language" viewBox="0 0 24 24"><path d="M4 5h7"/> <path d="M9 3v2c0 4.418 -2.239 8 -5 8"/> <path d="M5 9c0 2.144 2.952 3.908 6.7 4"/> <path d="M12 20l4 -9l4 9"/> <path d="M19.1 18h-6.2"/></symbol><symbol id="i-moon-stars" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/> <path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/> <path d="M19 11h2m-1 -1v2"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8"/> <path d="M17.7 5a9 9 0 0 1 0 14"/> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/> <path d="M5 12l6 6"/> <path d="M5 12l6 -6"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/> <path d="M13 18l6 -6"/> <path d="M13 6l6 6"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5l0 14"/> <path d="M18 13l-6 6"/> <path d="M6 13l6 6"/></symbol><symbol id="i-rotate-clockwise" viewBox="0 0 24 24"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/> <path d="M11 13l9 -9"/> <path d="M15 4h5v5"/></symbol><symbol id="i-brand-youtube" viewBox="0 0 24 24"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/> <path d="M10 9l5 3l-5 3z"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304z"/> <path d="M15 4h1a1 1 0 0 1 1 1v3.5"/> <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374"/></symbol><symbol id="i-hand-click" viewBox="0 0 24 24"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/> <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/> <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/> <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/> <path d="M5 3l-1 -1"/> <path d="M4 7h-1"/> <path d="M14 3l1 -1"/> <path d="M15 6h1"/></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/> <path d="M6 6l12 12"/></symbol><symbol id="i-temperature" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/> <path d="M10 9l4 0"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3l6 0"/> <path d="M10 9l4 0"/> <path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/> <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/> <path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-medical-cross" viewBox="0 0 24 24"><path d="M13 3a1 1 0 0 1 1 1v4.535l3.928 -2.267a1 1 0 0 1 1.366 .366l1 1.732a1 1 0 0 1 -.366 1.366l-3.927 2.268l3.927 2.269a1 1 0 0 1 .366 1.366l-1 1.732a1 1 0 0 1 -1.366 .366l-3.928 -2.269v4.536a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-4.536l-3.928 2.268a1 1 0 0 1 -1.366 -.366l-1 -1.732a1 1 0 0 1 .366 -1.366l3.927 -2.268l-3.927 -2.268a1 1 0 0 1 -.366 -1.366l1 -1.732a1 1 0 0 1 1.366 -.366l3.928 2.267v-4.535a1 1 0 0 1 1 -1h2z"/></symbol></defs></svg>
@@ -2469,5 +2505,5 @@
 })();
 </script>
 
-<script>(function(){function f(){var b=document.getElementById('stickybar');if(b)document.documentElement.style.setProperty('--sbh',b.offsetHeight+'px');}f();addEventListener('resize',f);addEventListener('load',f);})();</script>
+<script>(function(){var b=document.getElementById('stickybar');function f(){if(b)document.documentElement.style.setProperty('--sbh',b.offsetHeight+'px');}f();addEventListener('resize',f);addEventListener('load',f);var ly=window.pageYOffset,acc=0;addEventListener('scroll',function(){if(!b)return;var y=window.pageYOffset,d=y-ly;ly=y;if(innerWidth>640){if(b.classList.contains('sb-min')){b.classList.remove('sb-min');f();}return;}acc=(d>0)===(acc>0)?acc+d:d;var min=b.classList.contains('sb-min');if(!min&&y>140&&acc>24){b.classList.add('sb-min');f();}else if(min&&(acc<-30||y<80)){b.classList.remove('sb-min');f();}},{passive:true});})();</script>
 </body></html>
